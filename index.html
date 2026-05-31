@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayushman — Creative Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --ink: #1c1b18;
+    --mid: #6b6860;
+    --faint: #e4e2dc;
+    --line: #dddbd4;
+    --accent: #2a2a2a;
+    --tag-bg: #efede7;
+    --gold: #b8944b;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+    --radius: 2px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── CUSTOM SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--mid); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 56px;
+    background: rgba(248,247,244,0.85);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid transparent;
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    border-bottom-color: var(--line);
+    padding: 14px 56px;
+    box-shadow: 0 1px 20px rgba(0,0,0,0.03);
+  }
+
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    position: relative;
+  }
+
+  .nav-name::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  .nav-name:hover::after { width: 100%; }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+    font-weight: 400;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--ink);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 56px 80px;
+    border-right: 1px solid var(--line);
+    position: relative;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: 80px;
+    left: 56px;
+    width: 48px;
+    height: 48px;
+    border-left: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    opacity: 0.5;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 400;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--mid);
+    animation: lineGrow 1s ease forwards;
+  }
+
+  @keyframes lineGrow {
+    from { width: 0; }
+    to { width: 36px; }
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(52px, 6.5vw, 92px);
+    line-height: 1.0;
+    letter-spacing: -0.015em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold);
+    transition: color 0.4s ease;
+  }
+
+  .hero-bio {
+    margin-top: 40px;
+    font-size: 15px;
+    color: var(--mid);
+    max-width: 400px;
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  .hero-bio strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .hero-cta {
+    margin-top: 52px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.35s ease;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    cursor: pointer;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+  }
+
+  .btn-primary:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .btn-primary:hover {
+    color: #fff;
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .hero-right {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .hero-skill-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 48px 48px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: default;
+  }
+
+  .hero-skill-block:hover {
+    background: var(--faint);
+  }
+
+  .hero-skill-block:last-child { border-bottom: none; }
+
+  .skill-num {
+    position: absolute;
+    top: 32px; right: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 200;
+    color: var(--faint);
+    line-height: 1;
+    transition: all 0.5s ease;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-skill-block:hover .skill-num {
+    color: var(--line);
+    transform: translateY(-4px);
+  }
+
+  .skill-label {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  .skill-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 13px;
+    color: var(--mid);
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+  }
+
+  .hero-skill-block:hover .tag {
+    background: var(--bg);
+    border-color: var(--line);
+  }
+
+  /* ── SECTION ── */
+  section {
+    padding: 100px 56px;
+    border-top: 1px solid var(--line);
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 64px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4.5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .section-count {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    font-weight: 400;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* ── VIDEO GRID ── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+  }
+
+  .video-card {
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .video-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--faint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+  }
+
+  .video-card:hover .video-thumb { transform: scale(1.03); }
+
+  .thumb-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mid);
+    flex-direction: column;
+    gap: 18px;
+    transition: opacity 0.3s;
+    font-weight: 400;
+  }
+
+  .thumb-inner.yt { background: linear-gradient(135deg, #f0ede6 0%, #e8e4da 100%); }
+  .thumb-inner.pod { background: linear-gradient(135deg, #ede8f0 0%, #e0d8ea 100%); }
+  .thumb-inner.ecom { background: linear-gradient(135deg, #e8f0ed 0%, #d8eae2 100%); }
+  .thumb-inner.corp { background: linear-gradient(135deg, #e8ecf0 0%, #d8e2ea 100%); }
+
+  .thumb-icon { font-size: 36px; transition: transform 0.4s ease; }
+
+  .video-card:hover .thumb-icon { transform: scale(1.1); }
+
+  .play-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(28,27,24,0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+
+  .play-btn::after {
+    content: '';
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 9px 0 9px 16px;
+    border-color: transparent transparent transparent #f8f7f4;
+    margin-left: 3px;
+  }
+
+  .video-card:hover .play-btn {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .video-info {
+    padding: 24px 28px 28px;
+    border-top: 1px solid var(--line);
+    transition: background 0.3s ease;
+  }
+
+  .video-card:hover .video-info {
+    background: #fafaf8;
+  }
+
+  .video-type {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .video-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .video-desc {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── DESIGN GRID ── */
+  .design-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+  }
+
+  .design-card {
+    background: var(--bg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.35s ease;
+  }
+
+  .design-card:hover { background: #fcfcf9; }
+
+  .design-visual {
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--mid);
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .design-visual.logo { background: linear-gradient(145deg, #f4f1ea, #ede8e0); }
+  .design-visual.social { background: linear-gradient(145deg, #eaf0f4, #dde8ee); }
+  .design-visual.print { background: linear-gradient(145deg, #f0eaf4, #e8dded); }
+  .design-visual.deck { background: linear-gradient(145deg, #eaf4ee, #ddede4); }
+
+  .design-visual-icon {
+    font-size: 32px;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+
+  .design-card:hover .design-visual-icon {
+    transform: scale(1.15);
+    opacity: 0.6;
+  }
+
+  .design-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(28,27,24,0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bg);
+    font-weight: 400;
+    backdrop-filter: blur(2px);
+  }
+
+  .design-card:hover .design-overlay { opacity: 1; }
+
+  .design-info {
+    padding: 18px 22px 22px;
+    border-top: 1px solid var(--line);
+    transition: background 0.3s ease;
+  }
+
+  .design-card:hover .design-info { background: #fafaf8; }
+
+  .design-category {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+
+  .design-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .add-sample {
+    background: var(--tag-bg);
+    border: 2px dashed var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    cursor: pointer;
+    min-height: 200px;
+    transition: all 0.35s ease;
+    padding: 40px;
+    text-align: center;
+    grid-column: span 3;
+    min-height: 140px;
+  }
+
+  .add-sample:hover {
+    border-color: var(--gold);
+    background: #fafaf7;
+  }
+
+  .add-sample-icon {
+    font-size: 32px;
+    color: var(--mid);
+    transition: all 0.35s ease;
+  }
+
+  .add-sample:hover .add-sample-icon {
+    color: var(--gold);
+    transform: rotate(90deg);
+  }
+
+  .add-sample-text {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mid);
+    transition: color 0.35s ease;
+  }
+
+  .add-sample:hover .add-sample-text { color: var(--ink); }
+
+  /* ── WRITING ── */
+  .writing-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+  }
+
+  .writing-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 36px;
+    align-items: center;
+    padding: 32px 36px;
+    border-bottom: 1px solid var(--line);
+    transition: all 0.35s ease;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .writing-item:last-child { border-bottom: none; }
+  .writing-item:hover {
+    background: #fafaf7;
+    padding-left: 44px;
+  }
+
+  .writing-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 200;
+    color: var(--line);
+    line-height: 1;
+    transition: all 0.4s ease;
+  }
+
+  .writing-item:hover .writing-num {
+    color: var(--gold);
+    transform: translateX(4px);
+  }
+
+  .writing-type {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .writing-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .writing-desc {
+    font-size: 13px;
+    color: var(--mid);
+    font-weight: 300;
+  }
+
+  .writing-arrow {
+    font-size: 20px;
+    color: var(--line);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .writing-item:hover .writing-arrow {
+    transform: translateX(8px);
+    color: var(--gold);
+  }
+
+  /* ── ABOUT / SERVICES ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .about-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .about-text em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--line);
+  }
+
+  .service-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .service-row:last-child { border-bottom: none; }
+  .service-row:hover {
+    background: #fafaf7;
+    padding-left: 32px;
+  }
+
+  .service-name {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .service-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold);
+    transition: color 0.3s ease;
+  }
+
+  .service-row:hover .service-price { color: var(--ink); }
+
+  /* ── CONTACT ── */
+  .contact-strip {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 90px 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-strip::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .contact-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5.5vw, 68px);
+    font-weight: 300;
+    line-height: 1.1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-heading em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .contact-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: border-color 0.3s ease;
+  }
+
+  .contact-line:hover { border-color: rgba(255,255,255,0.2); }
+
+  .contact-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .contact-value {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+  }
+
+  .contact-cta { margin-top: 12px; }
+
+  .btn-light {
+    background: var(--bg);
+    color: var(--ink);
+    padding: 15px 36px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all 0.35s ease;
+    font-family: 'Outfit', sans-serif;
+    display: inline-block;
+    font-weight: 400;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .btn-light::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+  }
+
+  .btn-light:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .btn-light:hover {
+    color: #fff;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 56px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--mid);
+    letter-spacing: 0.12em;
+    font-weight: 300;
+  }
+
+  /* ── UPWORK BADGE ── */
+  .upwork-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--tag-bg);
+    border: 1px solid var(--line);
+    padding: 10px 20px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--mid);
+    text-decoration: none;
+    transition: all 0.35s ease;
+    margin-top: 24px;
+    font-weight: 400;
+  }
+
+  .upwork-badge:hover {
+    border-color: #14a800;
+    color: #14a800;
+    background: #f0fdf0;
+    box-shadow: 0 4px 16px rgba(20,168,0,0.08);
+  }
+  .upwork-badge .dot-green {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #14a800;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(20,168,0,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(20,168,0,0); }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeIn 0.8s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in:nth-child(1) { animation-delay: 0.1s; }
+  .fade-in:nth-child(2) { animation-delay: 0.2s; }
+  .fade-in:nth-child(3) { animation-delay: 0.3s; }
+  .fade-in:nth-child(4) { animation-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 48px 24px 40px; border-right: none; border-bottom: 1px solid var(--line); }
+    .hero-left::before { top: 48px; left: 24px; }
+    .hero-right { grid-template-rows: auto; }
+    .hero-skill-block { padding: 32px 28px; }
+    .skill-num { font-size: 56px; top: 20px; right: 24px; }
+    section { padding: 56px 24px; }
+    .video-grid, .design-grid { grid-template-columns: 1fr; }
+    .design-grid .add-sample { grid-column: span 1; min-height: 120px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .contact-strip { grid-template-columns: 1fr; padding: 56px 24px; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .writing-item { grid-template-columns: 48px 1fr auto; gap: 20px; padding: 24px 22px; }
+    .writing-item:hover { padding-left: 28px; }
+    .service-row:hover { padding-left: 28px; }
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(28,27,24,0.72);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--bg);
+    max-width: 540px;
+    width: 100%;
+    padding: 52px 48px;
+    position: relative;
+    transform: translateY(28px);
+    transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--mid);
+    transition: all 0.3s ease;
+    line-height: 1;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .modal-close:hover {
+    color: var(--ink);
+    background: var(--faint);
+  }
+
+  .modal-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 18px;
+    font-weight: 400;
+  }
+
+  .modal h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    line-height: 1.2;
+  }
+
+  .modal-field {
+    margin-bottom: 18px;
+  }
+
+  .modal-field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .modal-field input,
+  .modal-field textarea {
+    width: 100%;
+    background: var(--faint);
+    border: 1px solid var(--line);
+    padding: 14px 18px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: all 0.3s ease;
+    resize: vertical;
+    border-radius: var(--radius);
+  }
+
+  .modal-field input:focus,
+  .modal-field textarea:focus {
+    border-color: var(--gold);
+    background: #fefdfa;
+    box-shadow: 0 0 0 3px rgba(184,148,75,0.06);
+  }
+
+  .modal-note {
+    font-size: 12px;
+    color: var(--mid);
+    margin-top: 22px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .modal-note strong { font-weight: 500; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-name">Ayushman</div>
+  <ul class="nav-links">
+    <li><a href="#video">Video</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#about">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left fade-in">
+    <div class="hero-eyebrow">Creative Freelancer · Available on Upwork</div>
+    <h1>
+      Video. Design.<br>
+      <em>Words.</em>
+    </h1>
+    <p class="hero-bio">
+      I'm <strong>Ayushman</strong> — a creative with 5+ years of experience in video & audio editing, graphic design, and content writing. I help brands, creators, and businesses look and sound their best.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Work With Me</a>
+      <a href="#video" class="btn btn-outline">View Work</a>
+    </div>
+    <a href="#" class="upwork-badge">
+      <span class="dot-green"></span>
+      Available on Upwork
+    </a>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-skill-block fade-in">
+      <div class="skill-num">01</div>
+      <div class="skill-label">Primary Skill</div>
+      <div class="skill-title">Video & Audio Editing</div>
+      <div class="skill-tags">
+        <span class="tag">YouTube</span>
+        <span class="tag">Podcasts</span>
+        <span class="tag">E-commerce</span>
+        <span class="tag">Corporate</span>
+      </div>
+    </div>
+
+    <div class="hero-skill-block fade-in">
+      <div class="skill-num">02</div>
+      <div class="skill-label">Secondary Skill</div>
+      <div class="skill-title">Graphic Design + Writing</div>
+      <div class="skill-tags">
+        <span class="tag">Branding</span>
+        <span class="tag">Social Media</span>
+        <span class="tag">Copywriting</span>
+        <span class="tag">Content</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO SECTION -->
+<section id="video">
+  <div class="section-header">
+    <h2 class="section-title">Video &amp; Audio<br><em>Editing</em></h2>
+    <span class="section-count">04 Projects</span>
+  </div>
+
+  <div class="video-grid">
+
+    <div class="video-card" onclick="openModal('video-yt')">
+      <div class="video-thumb">
+        <div class="thumb-inner yt">
+          <span class="thumb-icon">▶</span>
+          <span>YouTube Content</span>
+        </div>
+        <div class="play-btn"></div>
+      </div>
+      <div class="video-info">
+        <div class="video-type">YouTube / Social Media</div>
+        <div class="video-title">Creator Channel Edit — [Add Title]</div>
+        <div class="video-desc">Long-form YouTube video edit with transitions, color grading, and motion graphics. Add your video link here.</div>
+      </div>
+    </div>
+
+    <div class="video-card" onclick="openModal('video-pod')">
+      <div class="video-thumb">
+        <div class="thumb-inner pod">
+          <span class="thumb-icon">🎙</span>
+          <span>Podcast Edit</span>
+        </div>
+        <div class="play-btn"></div>
+      </div>
+      <div class="video-info">
+        <div class="video-type">Podcast</div>
+        <div class="video-title">Podcast Episode — [Add Title]</div>
+        <div class="video-desc">Audio-cleaned, structured podcast episode with intro/outro music and chapter markers. Replace with your sample.</div>
+      </div>
+    </div>
+
+    <div class="video-card" onclick="openModal('video-ecom')">
+      <div class="video-thumb">
+        <div class="thumb-inner ecom">
+          <span class="thumb-icon">🛍</span>
+          <span>E-commerce Ad</span>
+        </div>
+        <div class="play-btn"></div>
+      </div>
+      <div class="video-info">
+        <div class="video-type">E-commerce / Ads</div>
+        <div class="video-title">Product Ad — [Add Title]</div>
+        <div class="video-desc">Short-form product ad optimised for Instagram and TikTok. Replace with your real sample link.</div>
+      </div>
+    </div>
+
+    <div class="video-card" onclick="openModal('video-corp')">
+      <div class="video-thumb">
+        <div class="thumb-inner corp">
+          <span class="thumb-icon">🏢</span>
+          <span>Corporate Video</span>
+        </div>
+        <div class="play-btn"></div>
+      </div>
+      <div class="video-info">
+        <div class="video-type">Corporate / Brand</div>
+        <div class="video-title">Brand Film — [Add Title]</div>
+        <div class="video-desc">Corporate brand video with professional pacing, voice-over sync and motion titles. Replace with your sample.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DESIGN SECTION -->
+<section id="design">
+  <div class="section-header">
+    <h2 class="section-title">Graphic<br><em>Design</em></h2>
+    <span class="section-count">04 Projects</span>
+  </div>
+
+  <div class="design-grid">
+
+    <div class="design-card" onclick="openModal('design-logo')">
+      <div class="design-visual logo">
+        <span class="design-visual-icon">◈</span>
+        <span style="font-size:10px;letter-spacing:0.12em;">Brand Identity</span>
+        <div class="design-overlay">View Project →</div>
+      </div>
+      <div class="design-info">
+        <div class="design-category">Logo & Brand Identity</div>
+        <div class="design-name">[Client / Project Name]</div>
+      </div>
+    </div>
+
+    <div class="design-card" onclick="openModal('design-social')">
+      <div class="design-visual social">
+        <span class="design-visual-icon">⊞</span>
+        <span style="font-size:10px;letter-spacing:0.12em;">Social Media Kit</span>
+        <div class="design-overlay">View Project →</div>
+      </div>
+      <div class="design-info">
+        <div class="design-category">Social Media Graphics</div>
+        <div class="design-name">[Client / Project Name]</div>
+      </div>
+    </div>
+
+    <div class="design-card" onclick="openModal('design-print')">
+      <div class="design-visual print">
+        <span class="design-visual-icon">▦</span>
+        <span style="font-size:10px;letter-spacing:0.12em;">Print & Poster</span>
+        <div class="design-overlay">View Project →</div>
+      </div>
+      <div class="design-info">
+        <div class="design-category">Print / Posters</div>
+        <div class="design-name">[Client / Project Name]</div>
+      </div>
+    </div>
+
+    <div class="design-card" onclick="openModal('design-deck')">
+      <div class="design-visual deck">
+        <span class="design-visual-icon">⊟</span>
+        <span style="font-size:10px;letter-spacing:0.12em;">Pitch Deck</span>
+        <div class="design-overlay">View Project →</div>
+      </div>
+      <div class="design-info">
+        <div class="design-category">Pitch Deck / Presentation</div>
+        <div class="design-name">[Client / Project Name]</div>
+      </div>
+    </div>
+
+    <div class="add-sample" onclick="openModal('add-design')">
+      <div class="add-sample-icon">+</div>
+      <div class="add-sample-text">Add Another Sample</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WRITING SECTION -->
+<section id="writing">
+  <div class="section-header">
+    <h2 class="section-title">Writing &amp;<br><em>Content</em></h2>
+    <span class="section-count">04 Samples</span>
+  </div>
+
+  <div class="writing-list">
+
+    <div class="writing-item" onclick="openModal('writing-1')">
+      <div class="writing-num">01</div>
+      <div class="writing-meta">
+        <div class="writing-type">Long-form Article / Blog</div>
+        <div class="writing-title">[Article Title — Add Your Sample]</div>
+        <div class="writing-desc">SEO-optimised article, topic, word count, publication. Replace with your real work.</div>
+      </div>
+      <div class="writing-arrow">→</div>
+    </div>
+
+    <div class="writing-item" onclick="openModal('writing-2')">
+      <div class="writing-num">02</div>
+      <div class="writing-meta">
+        <div class="writing-type">Copywriting / Email</div>
+        <div class="writing-title">[Email Campaign or Copy Sample]</div>
+        <div class="writing-desc">Email sequence, landing page copy, or ad copy. Describe results if known.</div>
+      </div>
+      <div class="writing-arrow">→</div>
+    </div>
+
+    <div class="writing-item" onclick="openModal('writing-3')">
+      <div class="writing-num">03</div>
+      <div class="writing-meta">
+        <div class="writing-type">Video Script</div>
+        <div class="writing-title">[Script Title — YouTube / Ad / Corporate]</div>
+        <div class="writing-desc">Video script showcasing narrative structure, tone control, and platform awareness.</div>
+      </div>
+      <div class="writing-arrow">→</div>
+    </div>
+
+    <div class="writing-item" onclick="openModal('writing-4')">
+      <div class="writing-num">04</div>
+      <div class="writing-meta">
+        <div class="writing-type">Social Media Content</div>
+        <div class="writing-title">[Social Media Campaign or Content Series]</div>
+        <div class="writing-desc">Caption strategy, carousel copy, or content calendar for a brand or creator.</div>
+      </div>
+      <div class="writing-arrow">→</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT / SERVICES -->
+<section id="about">
+  <div class="section-header">
+    <h2 class="section-title">Services &amp;<br><em>Rates</em></h2>
+  </div>
+
+  <div class="about-grid">
+    <div>
+      <p class="about-text">
+        I work with <em>creators, brands, and businesses</em> who need a reliable creative partner — someone who can handle the full picture from concept to delivery.
+      </p>
+      <p style="font-size:14px; color:var(--mid); margin-top:28px; line-height:1.9; font-weight:300;">
+        Based in India. Available globally. Fast turnaround, clear communication, zero micromanagement needed. I've worked across industries and formats — if it involves video, visuals, or words, I can help.
+      </p>
+    </div>
+
+    <div class="services-list">
+      <div class="service-row">
+        <span class="service-name">Video & Audio Editing</span>
+        <span class="service-price">from $35/hr</span>
+      </div>
+      <div class="service-row">
+        <span class="service-name">YouTube Channel Management</span>
+        <span class="service-price">from $500/mo</span>
+      </div>
+      <div class="service-row">
+        <span class="service-name">Podcast Production</span>
+        <span class="service-price">from $150/ep</span>
+      </div>
+      <div class="service-row">
+        <span class="service-name">Brand Identity & Logo</span>
+        <span class="service-price">from $250</span>
+      </div>
+      <div class="service-row">
+        <span class="service-name">Social Media Graphics Kit</span>
+        <span class="service-price">from $200</span>
+      </div>
+      <div class="service-row">
+        <span class="service-name">Full Creative Bundle (Monthly)</span>
+        <span class="service-price">from $799/mo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-strip" id="contact">
+  <div>
+    <h2 class="contact-heading">Let's make<br>something <em>great.</em></h2>
+    <p style="color:rgba(255,255,255,0.42); font-size:14px; margin-top:24px; max-width:340px; line-height:1.8; font-weight:300;">
+      Available for new projects. Response time: under 4 hours on Upwork.
+    </p>
+  </div>
+  <div class="contact-right">
+    <div class="contact-line">
+      <span class="contact-label">Platform</span>
+      <span class="contact-value">Upwork — [Add your profile URL]</span>
+    </div>
+    <div class="contact-line">
+      <span class="contact-label">Email</span>
+      <span class="contact-value">[your@email.com]</span>
+    </div>
+    <div class="contact-line">
+      <span class="contact-label">Based In</span>
+      <span class="contact-value">India · Available Globally</span>
+    </div>
+    <div class="contact-cta">
+      <button class="btn-light" onclick="openModal('contact')">Send a Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Ayushman</div>
+  <div class="footer-note">Video · Design · Writing · 2026</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+  // ── NAV SCROLL EFFECT ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // ── MODAL CONTENT ──
+  const modalContents = {
+    'contact': `
+      <div class="modal-label">Get in Touch</div>
+      <h3>Let's Work Together</h3>
+      <div class="modal-field">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Sarah Johnson">
+      </div>
+      <div class="modal-field">
+        <label>Project Type</label>
+        <input type="text" placeholder="e.g. YouTube editing, brand identity">
+      </div>
+      <div class="modal-field">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+      </div>
+      <p class="modal-note">For fastest response, reach out directly on <strong>Upwork</strong>. Alternatively send an email and I'll reply within 24 hours.</p>
+    `,
+    'video-yt': `
+      <div class="modal-label">Video Sample · YouTube</div>
+      <h3>YouTube Content Edit</h3>
+      <p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">Add your YouTube video link, a short description of what you edited, tools used (Premiere Pro, DaVinci, etc.), and any results (views, client feedback). This is your moment to sell the work.</p>
+      <div style="margin-top:28px;padding:22px;background:var(--tag-bg);border:1px dashed var(--line);font-size:13px;color:var(--mid);font-weight:300;">
+        📎 To customise: replace this placeholder with a real embedded video or link to your work.
+      </div>
+    `,
+    'video-pod': `
+      <div class="modal-label">Video Sample · Podcast</div>
+      <h3>Podcast Episode Edit</h3>
+      <p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">Add an audio player link, SoundCloud embed, or Spotify episode link here. Describe your editing process — noise removal, EQ, compression, show notes written, etc.</p>
+      <div style="margin-top:28px;padding:22px;background:var(--tag-bg);border:1px dashed var(--line);font-size:13px;color:var(--mid);font-weight:300;">
+        📎 Replace with your real podcast sample or client project.
+      </div>
+    `,
+    'video-ecom': `
+      <div class="modal-label">Video Sample · E-commerce</div>
+      <h3>Product Ad Edit</h3>
+      <p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">Add your product video or ad link here. Mention platform (TikTok, Reels, YouTube), duration, and any performance data you can share.</p>
+      <div style="margin-top:28px;padding:22px;background:var(--tag-bg);border:1px dashed var(--line);font-size:13px;color:var(--mid);font-weight:300;">
+        📎 Replace with your real e-commerce video sample.
+      </div>
+    `,
+    'video-corp': `
+      <div class="modal-label">Video Sample · Corporate</div>
+      <h3>Corporate Brand Film</h3>
+      <p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">Add your corporate video link here. Describe scope — interviews, motion graphics, voiceover sync, delivery format. Client and industry context helps.</p>
+      <div style="margin-top:28px;padding:22px;background:var(--tag-bg);border:1px dashed var(--line);font-size:13px;color:var(--mid);font-weight:300;">
+        📎 Replace with your real corporate sample.
+      </div>
+    `,
+    'add-design': `
+      <div class="modal-label">Portfolio · Add Sample</div>
+      <h3>Add a New Project</h3>
+      <p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">To add more samples, open the HTML file in a code editor and duplicate one of the existing design-card blocks. Replace the placeholder text and thumbnail style with your real project details.</p>
+    `,
+    'design-logo': `<div class="modal-label">Design · Brand Identity</div><h3>[Project Name]</h3><p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">Replace with your logo/brand identity project. Add images, describe the brief, your process, and deliverables.</p>`,
+    'design-social': `<div class="modal-label">Design · Social Media</div><h3>[Project Name]</h3><p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">Replace with your social media graphics project. Add images of the kit — templates, highlights, post designs.</p>`,
+    'design-print': `<div class="modal-label">Design · Print</div><h3>[Project Name]</h3><p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">Replace with your print or poster project. Add mockup images and describe the context.</p>`,
+    'design-deck': `<div class="modal-label">Design · Pitch Deck</div><h3>[Project Name]</h3><p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">Replace with your pitch deck or presentation project. Add slide previews or a PDF link.</p>`,
+    'writing-1': `<div class="modal-label">Writing · Article</div><h3>[Article Title]</h3><p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">Add a link to your published article or paste an excerpt. Include the publication, word count, and topic area.</p>`,
+    'writing-2': `<div class="modal-label">Writing · Copywriting</div><h3>[Copy Sample]</h3><p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">Add your copy sample here — email sequence, landing page, or ad. Describe results if available.</p>`,
+    'writing-3': `<div class="modal-label">Writing · Script</div><h3>[Script Title]</h3><p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">Add a link to the finished video or paste the script. Mention tone, platform, and client type.</p>`,
+    'writing-4': `<div class="modal-label">Writing · Social</div><h3>[Campaign Name]</h3><p style="color:var(--mid);font-size:14px;line-height:1.8;font-weight:300;">Add screenshots or links to your social content. Describe strategy and any engagement results.</p>`,
+  };
+
+  function openModal(key) {
+    const overlay = document.getElementById('modal');
+    const content = document.getElementById('modal-content');
+    content.innerHTML = modalContents[key] || '<p style="color:var(--mid);">Coming soon.</p>';
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modal')) {
+      document.getElementById('modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function closeModalDirect() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.getElementById('modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+
+</body>
+</html>
